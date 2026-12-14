@@ -14,7 +14,7 @@ Tasks/
 ├── task1/
 │   ├── assets/
 │   ├── index.html
-│   └── styles.css
+│   └── style.css
 ├── task2/
 │   ├── index.html
 │   ├── style.css
