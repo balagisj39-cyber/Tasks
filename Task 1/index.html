@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balagi S J | Personal Portfolio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Flexbox Navigation Bar -->
+  <header class="navbar">
+    <a href="#home" class="brand">Balagi S J</a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About &amp; Skills</a></li>
+        <li><a href="#projects">Projects &amp; Interests</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero / Intro Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <img
+          src="./assets/profile.jpg"
+          alt="Portrait of Balagi S J"
+          class="profile-photo"
+        />
+        <div class="hero-text">
+          <span class="tag">Undergraduate Student &bull; IIT Kharagpur</span>
+          <h1>Hi, I'm Balagi S J</h1>
+          <p class="bio">
+            Engineering &amp; science undergraduate at IIT Kharagpur passionate about
+            full-stack web development, Python database systems, cybersecurity, and
+            competitive chess.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="#contact" class="btn secondary">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About &amp; Skills</h2>
+        <p class="section-subtitle">
+          Combining core engineering coursework with hands-on software development.
+        </p>
+
+        <div class="grid-cards">
+          <article class="card">
+            <h3>Academic Background</h3>
+            <p>
+              First-year undergraduate at the <strong>Indian Institute of Technology Kharagpur</strong>,
+              studying multivariable calculus, analog electronics, strength of materials,
+              engineering drawing, and chemistry.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Web &amp; Software Dev</h3>
+            <ul class="skill-tags">
+              <li>HTML5 &amp; Semantic Markup</li>
+              <li>CSS3 &amp; Flexbox</li>
+              <li>Python &amp; Streamlit</li>
+              <li>SQLite &amp; SQL</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Tools &amp; Lab Work</h3>
+            <ul class="skill-tags">
+              <li>VS Code</li>
+              <li>3D CAD Modeling</li>
+              <li>Oscilloscopes &amp; PCBs</li>
+              <li>Pandas &amp; OpenPyXL</li>
+              <li>Cybersecurity Fundamentals</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Interests Section -->
+    <section id="projects" class="section alt-bg">
+      <div class="container">
+        <h2 class="section-title">Projects &amp; Interests</h2>
+        <p class="section-subtitle">
+          Selected repositories, utilities, and campus activities.
+        </p>
+
+        <div class="grid-cards">
+          <article class="card project-card">
+            <span class="card-badge">Python &bull; SQLite &bull; Streamlit</span>
+            <h3>Mini Library Management System</h3>
+            <p>
+              A full-featured library tracker with a Streamlit web dashboard, CLI interface,
+              relational SQLite schema, automated overdue fine calculation, and Excel catalog importer.
+            </p>
+            <a
+              href="https://github.com/balagisj39-cyber/library_system"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-link"
+            >
+              View on GitHub &rarr;
+            </a>
+          </article>
+
+          <article class="card project-card">
+            <span class="card-badge">HTML &bull; CSS &bull; Vanilla JS</span>
+            <h3>Live Weather &amp; Location Viewer</h3>
+            <p>
+              An API-powered web utility using browser Geolocation and the Open-Meteo API
+              to display real-time temperature, conditions, coordinates, and wind speed.
+            </p>
+            <a
+              href="https://gregarious-griffin-737209.netlify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-link"
+            >
+              Open Live App &rarr;
+            </a>
+          </article>
+
+          <article class="card project-card">
+            <span class="card-badge">Extracurriculars &amp; Sports</span>
+            <h3>Chess, WebX &amp; Aquatics</h3>
+            <p>
+              WebX portfolio member at the Computer Graphics Society (CGS), active tournament
+              player on Lichess, and member of the Technology Aquatics Society at IIT Kharagpur.
+            </p>
+            <a
+              href="https://lichess.org/@/chess10uniwork"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-link"
+            >
+              View Lichess Profile &rarr;
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact Section -->
+  <footer id="contact" class="footer">
+    <div class="container footer-content">
+      <h2>Contact &amp; Links</h2>
+      <p>Feel free to reach out or explore my code repositories online.</p>
+      <div class="social-links">
+        <a
+          href="https://github.com/balagisj39-cyber"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub (@balagisj39-cyber)
+        </a>
+        <a
+          href="https://lichess.org/@/chess10uniwork"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Lichess
+        </a>
+        <a href="mailto:balagisj39@gmail.com">
+          Email Me
+        </a>
+      </div>
+      <p class="copyright">&copy; 2026 Balagi S J. Built with pure HTML &amp; CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>

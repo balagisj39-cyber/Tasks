@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Weather & Location Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Live Weather & Location</h1>
+    <p class="subtitle">Check live conditions via city search or browser GPS</p>
+
+    <form id="search-form" class="controls">
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Enter a city (e.g., Kharagpur, Tokyo)"
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <button type="button" id="geo-btn" class="secondary-btn">
+      Use My Current Location
+    </button>
+
+    <div id="status" class="status" role="status"></div>
+
+    <section id="weather-result" class="result hidden">
+      <div class="location-header">
+        <h2 id="location-name">--</h2>
+        <span id="coords" class="badge">--</span>
+      </div>
+
+      <div class="temp-display">
+        <span id="temperature">--</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <span class="label">Condition</span>
+          <strong id="condition">--</strong>
+        </div>
+        <div class="detail-box">
+          <span class="label">Wind Speed</span>
+          <strong id="wind-speed">--</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
