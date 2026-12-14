@@ -1,16 +1,20 @@
 # Web Development Tasks
 
 ## Live Hosted Links
-- **Task 1 (GitHub Pages):** Coming soon
-- **Task 2 (Netlify):** https://gregarious-griffin-737209.netlify.app
+- **Task 1 (GitHub Pages):** [https://balagisj39-cyber.github.io/Tasks/task1/](https://balagisj39-cyber.github.io/Tasks/task1/)
+- **Task 2 (Netlify):** [https://gregarious-griffin-737209.netlify.app](https://gregarious-griffin-737209.netlify.app)
 - **Task 3:** Coming soon
 - **Task 4:** Coming soon
 - **Task 5:** Coming soon
 
 ## Repository Structure
+
 ```text
-web-dev-tasks/
+Tasks/
 ├── task1/
+│   ├── assets/
+│   ├── index.html
+│   └── styles.css
 ├── task2/
 │   ├── index.html
 │   ├── style.css
