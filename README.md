@@ -3,7 +3,7 @@
 ## Live Hosted Links
 - **Task 1 (GitHub Pages):** [https://balagisj39-cyber.github.io/Tasks/Task%201/](https://balagisj39-cyber.github.io/Tasks/Task%201/)
 - **Task 2 (Netlify):** [https://gregarious-griffin-737209.netlify.app](https://gregarious-griffin-737209.netlify.app)
-- **Task 3:** Coming soon
+- **Task 3:** [https://
 - **Task 4:** Coming soon
 - **Task 5:** Coming soon
 
