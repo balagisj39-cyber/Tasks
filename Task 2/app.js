@@ -1,5 +1,6 @@
 const searchForm = document.getElementById("search-form");
 const cityInput = document.getElementById("city-input");
+const suggestionsEl = document.getElementById("suggestions"); // NEW
 const geoBtn = document.getElementById("geo-btn");
 const statusEl = document.getElementById("status");
 const resultSection = document.getElementById("weather-result");
@@ -10,7 +11,6 @@ const tempEl = document.getElementById("temperature");
 const conditionEl = document.getElementById("condition");
 const windEl = document.getElementById("wind-speed");
 
-// Maps WMO weather codes from Open-Meteo to readable text
 const WEATHER_CODES = {
   0: "Clear Sky",
   1: "Mainly Clear",
@@ -36,7 +36,13 @@ function setStatus(message, isError = false) {
   statusEl.classList.toggle("error", isError);
 }
 
-// 1. Fetch weather by latitude & longitude (GET request)
+// Helper to hide and clear suggestions
+function hideSuggestions() {
+  suggestionsEl.innerHTML = "";
+  suggestionsEl.classList.add("hidden");
+}
+
+// 1. Fetch weather by latitude & longitude
 async function fetchWeather(lat, lon, displayName) {
   setStatus("Fetching live weather...");
   try {
@@ -47,7 +53,6 @@ async function fetchWeather(lat, lon, displayName) {
     const data = await response.json();
     const current = data.current;
 
-    // Dynamically update the DOM
     locationNameEl.textContent = displayName;
     coordsEl.textContent = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
     tempEl.textContent = `${current.temperature_2m} ${data.current_units.temperature_2m}`;
@@ -61,9 +66,68 @@ async function fetchWeather(lat, lon, displayName) {
   }
 }
 
-// 2. Geocode city name -> coordinates -> weather (GET request)
+// 2. Fetch and render city suggestions as the user types
+let debounceTimer;
+cityInput.addEventListener("input", () => {
+  clearTimeout(debounceTimer);
+  const query = cityInput.value.trim();
+
+  if (query.length < 2) {
+    hideSuggestions();
+    return;
+  }
+
+  debounceTimer = setTimeout(async () => {
+    try {
+      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`;
+      const response = await fetch(geoUrl);
+      if (!response.ok) return;
+
+      const data = await response.json();
+      if (!data.results || data.results.length === 0) {
+        hideSuggestions();
+        return;
+      }
+
+      suggestionsEl.innerHTML = "";
+      data.results.forEach((place) => {
+        const li = document.createElement("li");
+        const regionParts = [place.admin1, place.country].filter(Boolean).join(", ");
+        const fullLabel = `${place.name}${place.country ? `, ${place.country}` : ""}`;
+
+        li.innerHTML = `
+          <span>${place.name}</span>
+          <span class="region">${regionParts}</span>
+        `;
+
+        // Clicking a suggestion immediately fetches weather for its exact coordinates
+        li.addEventListener("click", () => {
+          cityInput.value = fullLabel;
+          hideSuggestions();
+          fetchWeather(place.latitude, place.longitude, fullLabel);
+        });
+
+        suggestionsEl.appendChild(li);
+      });
+
+      suggestionsEl.classList.remove("hidden");
+    } catch {
+      hideSuggestions();
+    }
+  }, 300); // Waits 300ms after typing stops
+});
+
+// Close suggestions when clicking anywhere outside the search wrapper
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".search-wrapper")) {
+    hideSuggestions();
+  }
+});
+
+// 3. Fallback when user presses Enter / clicks Search without picking a suggestion
 async function handleCitySearch(event) {
   event.preventDefault();
+  hideSuggestions();
   const city = cityInput.value.trim();
   if (!city) return;
 
@@ -87,8 +151,9 @@ async function handleCitySearch(event) {
   }
 }
 
-// 3. Browser Geolocation API -> weather
+// 4. Browser Geolocation API -> weather
 function handleGeolocation() {
+  hideSuggestions();
   if (!navigator.geolocation) {
     setStatus("Geolocation is not supported by your browser.", true);
     return;

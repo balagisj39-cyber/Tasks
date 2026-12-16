@@ -7,16 +7,25 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="card">
-    <h1>Live Weather & Location</h1>
-    <p class="subtitle">Check live conditions via city search or browser GPS</p>
+ <main class="card">
+  <h1>Live Weather & Location</h1>
+  <p class="subtitle">Check live conditions via city search or browser GPS</p>
 
-    <form id="search-form" class="controls">
+  <form id="search-form" class="controls">
+    <div class="search-wrapper">
       <input
         type="text"
         id="city-input"
         placeholder="Enter a city (e.g., Kharagpur, Tokyo)"
+        autocomplete="off"
         required
+      />
+      <ul id="suggestions" class="suggestions-list hidden"></ul>
+    </div>
+    <button type="submit">Search</button>
+  </form>
+  <ul id="suggestions" class="suggestions-list hidden"></ul>
+</div>
       />
       <button type="submit">Search</button>
     </form>
