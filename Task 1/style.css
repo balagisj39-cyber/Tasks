@@ -180,6 +180,16 @@ body {
   padding: 1.6rem;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card {
+  flex: 1 1 420px;
+}
+
+.project-card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
 }
 
 .card h3 {
